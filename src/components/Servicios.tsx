@@ -8,10 +8,16 @@ const SERVICES: { title: string; description: string; features?: string[] }[] = 
     features: ['Eucaristía semanal', 'Acompañamiento cristiano', 'Apoyo y cercanía'],
   },
   {
-    title: 'Psicología y Trabajo Social',
+    title: 'Psicología',
     description:
-      'Escuchamos, acompañamos y respetamos los ritmos personales. Trabajamos desde la historia de vida, los valores y las preferencias de cada residente.',
-    features: ['Historia de vida', 'Acompañamiento emocional', 'Apoyo a familias'],
+      'Escuchamos, acompañamos y respetamos los ritmos personales, cuidando el bienestar emocional de cada residente.',
+    features: ['Escucha activa', 'Acompañamiento emocional', 'Respeto a los ritmos personales'],
+  },
+  {
+    title: 'Trabajo Social',
+    description:
+      'Trabajamos desde la historia de vida, los valores y las preferencias de cada residente, en contacto cercano con sus familias.',
+    features: ['Historia de vida', 'Valores y preferencias', 'Apoyo a familias'],
   },
   {
     title: 'Enfermería',
@@ -32,7 +38,7 @@ const SERVICES: { title: string; description: string; features?: string[] }[] = 
     features: ['Actividades personalizadas', 'Autonomía y decisión', 'Estimulación cognitiva'],
   },
   {
-    title: 'Gerocultores y Cuidadores',
+    title: 'Gerocultoras y Cuidadoras',
     description:
       'Atención diaria respetando preferencias, rutinas y tiempos personales. El vínculo humano y el trato cercano son la base del cuidado.',
     features: ['Respeto a rutinas personales', 'Trato cercano y humano', 'Cuidado con dignidad'],
