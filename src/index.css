@@ -118,6 +118,19 @@ body {
 .delay-5 { transition-delay: 0.5s; }
 .delay-6 { transition-delay: 0.6s; }
 
+/* ─── Galería: extremos difuminados de la tira de miniaturas ─── */
+.gallery-rail {
+  --fade-direction: to right;
+  -webkit-mask-image: linear-gradient(var(--fade-direction), transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent);
+  mask-image: linear-gradient(var(--fade-direction), transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent);
+}
+
+@media (min-width: 1024px) {
+  .gallery-rail {
+    --fade-direction: to bottom;
+  }
+}
+
 /* ─── Hero entrance animations ─── */
 @keyframes nav-slide-down {
   from { transform: translateY(-110%); opacity: 0; }

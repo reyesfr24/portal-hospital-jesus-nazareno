@@ -78,7 +78,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-10 list-none m-0 p-0 md:absolute md:left-1/2 md:-translate-x-1/2">
+          <ul className="hidden lg:flex items-center gap-10 list-none m-0 p-0 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <a
@@ -94,14 +94,14 @@ export default function Navbar() {
           {/* Desktop CTA */}
           <a
             href="#contacto"
-            className={`hidden md:inline-flex items-center px-7 py-[10px] rounded-full border-[1.5px] border-white/35 text-white font-semibold text-[0.9375rem] no-underline transition-[background-color,opacity] duration-200 hover:opacity-85${scrolled ? ' bg-brand' : ' bg-white/12 backdrop-blur-[8px]'}`}
+            className={`hidden md:inline-flex items-center ml-auto mr-5 lg:mx-0 px-7 py-[10px] rounded-full border-[1.5px] border-white/35 text-white font-semibold text-[0.9375rem] no-underline transition-[background-color,opacity] duration-200 hover:opacity-85${scrolled ? ' bg-brand' : ' bg-white/12 backdrop-blur-[8px]'}`}
           >
             Contactar
           </a>
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden relative z-[60] flex flex-col justify-center items-center w-10 h-10 bg-transparent border-none cursor-pointer gap-[5px]"
+            className="lg:hidden relative z-[60] flex flex-col justify-center items-center w-10 h-10 bg-transparent border-none cursor-pointer gap-[5px]"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           >
@@ -125,7 +125,7 @@ export default function Navbar() {
 
       {/* Mobile menu overlay */}
       <div
-        className={`mobile-menu-overlay md:hidden fixed inset-0 z-50${menuOpen ? ' open' : ''}`}
+        className={`mobile-menu-overlay lg:hidden fixed inset-0 z-50${menuOpen ? ' open' : ''}`}
         aria-hidden={!menuOpen}
       >
         <div

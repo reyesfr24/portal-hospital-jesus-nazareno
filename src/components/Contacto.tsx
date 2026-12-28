@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 const EMAIL = 'administracion@hospitaljesusnazareno.es';
+const TELEFONO = '601 623 400';
 
 const MAP_QUERY = 'Hospital de Jesús Nazareno, Calle Moreno de Pedrajas, 14440 Villanueva de Córdoba';
 const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
@@ -22,6 +23,7 @@ const MOTIVOS = [
 
 const FIELD =
   'w-full rounded-[14px] border border-[#e6dff2] bg-white px-4 py-3 text-[0.9rem] text-text-dark placeholder:text-text-secondary/70 outline-none transition-[border-color,box-shadow] duration-200 focus:border-secondary focus:shadow-[0_0_0_3px_rgba(153,143,199,0.25)]';
+const CONTACT_LINK = 'text-brand no-underline underline-offset-4 hover:underline';
 const LABEL = 'block mb-2 text-text-dark text-[1.0125rem] font-medium';
 
 function useRevealOnce<T extends HTMLElement>(rootMargin: string) {
@@ -60,11 +62,14 @@ function HeaderBlock() {
         Estamos a tu disposición
       </p>
       <h2 className="m-0 mx-auto max-w-[900px] text-text-dark font-semibold text-[clamp(2.025rem,6vw,4.5rem)] leading-[1.05] tracking-[-0.02em]">
-        Escríbenos o visítanos
+        Te escuchamos
       </h2>
       <div className="h-5" />
-      <p className="m-0 mx-auto text-[#757575] text-[1.0125rem] leading-[1.75] max-w-[520px]">
-        ¿Tienes dudas sobre el centro o nuestros servicios? Escríbenos y te responderemos lo antes posible, o ven a conocernos en Villanueva de Córdoba.
+      <p className="m-0 mx-auto text-[#757575] text-[1.0125rem] leading-[1.75] max-w-[600px] text-balance">
+        ¿Tienes dudas sobre el centro o nuestros servicios? Llámanos al{' '}
+        <a href={`tel:+34${TELEFONO.replace(/\s/g, '')}`} className={`${CONTACT_LINK} whitespace-nowrap`}>{TELEFONO}</a>,
+        escríbenos a <a href={`mailto:${EMAIL}`} className={`${CONTACT_LINK} whitespace-nowrap text-[min(1em,4.3vw)]`}>{EMAIL}</a> o&nbsp;ven a
+        conocernos en Villanueva de Córdoba.
       </p>
     </div>
   );
