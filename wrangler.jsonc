@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "web-hospital-jesus-nazareno",
+  "name": "portal-hospital-jesus-nazareno",
   "main": "server/cloudflare.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
