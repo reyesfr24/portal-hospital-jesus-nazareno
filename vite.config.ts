@@ -29,6 +29,11 @@ const api: Plugin = {
     }),
 }
 
+// El panel aún es una demo sin acceso real: no se publica. En desarrollo sí se ve.
+// Para incluirlo en la compilación: PUBLICAR_GESTION=1.
+const paginas = ['index.html']
+if (process.env.PUBLICAR_GESTION === '1') paginas.push('gestion.html')
+
 export default defineConfig({
   plugins: [
     react(),
@@ -38,7 +43,7 @@ export default defineConfig({
   ],
   build: {
     rollupOptions: {
-      input: ['index.html', 'gestion.html'],
+      input: paginas,
     },
   },
 })
