@@ -119,7 +119,7 @@ export default function Historia() {
             </h3>
             <hr className="border-0 border-t-2 border-brand/20 mb-5" />
             <p className="mb-3 text-[#5a5a6e] leading-[1.8] text-[1.0575rem] lg:text-[1.1925rem]">
-              Desde sus orígenes, nuestra Fundación fue concevida y creada con un propósito claro e inquebrantable:
+              Desde sus orígenes, nuestra Fundación fue concebida y creada con un propósito claro e inquebrantable:
               poner nuestra vocación de servicio al cuidado de los más desfavorecidos y vulnerables.
               Guiados siempre por el espíritu y los valores cristianos, mantenemos vivo el compromiso diario de ofrecer un hogar digno,
               un trato humano y un apoyo integral a cada una de las personas que acogemos.

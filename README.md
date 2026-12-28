@@ -1,124 +1,151 @@
-# Web — Hospital Jesús Nazareno
+<div align="center">
 
-> **Proyecto en desarrollo activo.** Actualmente en fase de construcción — no apto para producción.
+<img src="src/assets/logos/logo-positivo.png" alt="Emblema del Hospital de Jesús Nazareno" width="110" />
 
-Sitio web corporativo para la **Fundación Hospital Jesús Nazareno**, centro residencial para mayores. La finalidad de este nuevo espacio web es transmitir los valores del centro, el amor y la dedicación por el cuidado de las personas. Desarrollado desde cero con foco en rendimiento, accesibilidad y posicionamiento SEO.
+# Portal del Hospital de Jesús Nazareno
 
-![Estado](https://img.shields.io/badge/Estado-En_desarrollo-orange)
-![Astro](https://img.shields.io/badge/Astro-5.x-BC52EE?logo=astro&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.x-38BDF8?logo=tailwindcss&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![WCAG](https://img.shields.io/badge/Accesibilidad-WCAG_2.1_AA-16A34A)
-![Licencia](https://img.shields.io/badge/Licencia-Privado-gray)
+**La web de una residencia de mayores con más de 200 años de historia,<br />y el portal que la conecta con las familias.**
 
----
+![React](https://img.shields.io/badge/React-19-640679?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-640679?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-640679?logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-640679?logo=vite&logoColor=white)
+![Hono](https://img.shields.io/badge/Hono-5-640679?logo=hono&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-640679?logo=cloudflare&logoColor=white)
 
-## Sobre el proyecto
+[Estado](#estado-del-proyecto) · [Arquitectura](#arquitectura) · [Arrancar en local](#arrancar-en-local)
 
-El centro carecía de presencia digital. Este proyecto cubre el diseño y desarrollo completo del sitio web, incluyendo identidad de marca, estrategia SEO y mantenimiento mensual de contenidos.
+<br />
 
-El objetivo principal es ofrecer a las familias toda la información que necesitan (servicios, instalaciones, proceso de admisión, personal) de forma clara, accesible y con una imagen que transmita los valores que durante años ha representado la entidad.
+<img src="docs/capturas/portada.webp" alt="Portada de la web, con la fachada de la residencia" width="100%" />
 
----
+</div>
+
+## El proyecto
+
+El Hospital de Jesús Nazareno, fundado en 1819, es una residencia de mayores de Villanueva de Córdoba. Este proyecto empezó como su web y está creciendo hasta ser un portal con tres partes:
+
+| Parte | Para quién | Qué ofrece |
+|---|---|---|
+| **Web pública** | Cualquier persona | Historia, servicios, galería y contacto |
+| **Zona de familias** | Familiares de residentes | Comunicados, actividades con fotos y menús semanales, con un código de acceso |
+| **Panel de gestión** | Trabajadores del centro | Publicar todo lo anterior con formularios sencillos, sin conocimientos técnicos |
+
+## Estado del proyecto
+
+En desarrollo activo.
+
+- [x] Web pública, adaptada a móvil, tablet y escritorio
+- [x] Interfaz del panel de gestión, con dos roles y modo oscuro
+- [x] Base de la API, preparada para Cloudflare Workers y para Docker
+- [ ] Acceso de las familias con código
+- [ ] Comunicados, menús y actividades con datos reales
+- [ ] Acceso de los trabajadores con Microsoft 365 y almacenamiento en SharePoint
+
+> [!NOTE]
+> El panel de gestión es todavía una demostración: el acceso es simulado, los datos son inventados y no se incluye en la web publicada.
+
+## Capturas
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/capturas/gestion-inicio.webp" alt="Inicio del panel de gestión, con accesos directos y lo último publicado" /></td>
+    <td width="50%"><img src="docs/capturas/gestion-codigos.webp" alt="Listado de códigos de acceso de residentes de ejemplo" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Panel de gestión</b></td>
+    <td align="center"><b>Códigos de acceso</b> (datos de ejemplo)</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/capturas/galeria.webp" alt="Galería de fotos del centro, con miniaturas" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Galería de la web pública</b></td>
+  </tr>
+</table>
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    V([Visitantes]) --> W[Web pública]
+    F([Familias]) -.-> Z[Zona de familias]
+    T([Trabajadores]) --> G[Panel de gestión]
+    Z -.-> A[API con Hono]
+    G -.-> A
+    A -.-> S[(SharePoint)]
+    T -.-> M[Microsoft 365]
+```
+
+*Línea continua: ya existe. Línea discontinua: previsto.*
+
+Algunas decisiones de diseño:
+
+- **Una API, dos destinos.** `server/app.ts` solo usa APIs web estándar, así que el mismo código funciona en Cloudflare Workers y en Node. El proyecto puede pasar a un servidor propio sin reescribirlo.
+- **Panel separado de la web.** Es una página independiente, con sus propios estilos. Quien visita la web no descarga el código del panel.
+- **Los datos, en casa.** Las fotos y los documentos se guardarán en el SharePoint que la organización ya utiliza, no en una base de datos externa.
+- **Permisos por rol.** El Administrador lo gestiona todo; el Editor, solo actividades y menús.
 
 ## Tecnologías
 
-| Capa | Tecnología |
-|------|-----------|
-| Framework | [Astro](https://astro.build) — generación estática, cero JS por defecto |
-| Estilos | [Tailwind CSS](https://tailwindcss.com) |
-| Contenido | Astro Content Collections + Markdown |
-| Formulario | [Formspree](https://formspree.io) |
-| Hosting | Netlify / Vercel |
-
----
-
-## Secciones del sitio
-
-- **Inicio** — presentación del centro y acceso rápido a las secciones principales
-- **Servicios** — catálogo completo: asistencia médica, enfermería 24h, fisioterapia, psicología, peluquería, podología y actividades
-- **Instalaciones** — galería fotográfica de habitaciones, zonas comunes y jardines
-- **Equipo** — presentación del equipo humano con foto y biografía
-- **Proceso de admisión** — guía paso a paso con la documentación necesaria
-- **Noticias** — publicaciones mensuales: residente del mes, actividades, consejos de salud y menú mensual
-- **FAQ** — preguntas frecuentes sobre visitas, objetos permitidos, salidas, etc.
-- **Contacto** — formulario de contacto y datos del centro
-
----
+| Capa | Herramientas |
+|---|---|
+| Interfaz | React 19, TypeScript, Tailwind CSS 4, Framer Motion |
+| Panel de gestión | React Router, flatpickr y componentes basados en TailAdmin |
+| API | Hono |
+| Compilación | Vite, pnpm |
+| Despliegue | Cloudflare Workers o Docker |
 
 ## Arrancar en local
 
+Necesitas **Node.js 22.18** o superior y **pnpm**.
+
 ```bash
-# Instalar dependencias
-npm install
-
-# Servidor de desarrollo en http://localhost:4321
-npm run dev
-
-# Build de producción
-npm run build
-
-# Vista previa del build
-npm run preview
+pnpm install
+pnpm dev
 ```
 
----
+| Dirección | Qué se ve |
+|---|---|
+| `http://localhost:5173` | Web pública |
+| `http://localhost:5173/gestion` | Panel de gestión, en demostración |
+| `http://localhost:5173/api/salud` | Comprobación de la API |
 
-## Estructura del proyecto
+### Comandos
 
+| Comando | Qué hace |
+|---|---|
+| `pnpm dev` | Web, panel y API en desarrollo |
+| `pnpm build` | Comprueba los tipos y compila en `dist` |
+| `pnpm start` | Sirve lo compilado con Node, en el puerto 8080 |
+| `pnpm start:cloudflare` | Sirve lo compilado con el entorno local de Cloudflare |
+
+### Con Docker
+
+```bash
+docker build -t portal-hospital .
+docker run --rm -p 8080:8080 portal-hospital
 ```
-/
-├── public/
-│   ├── menus/          # PDFs del menú mensual
-│   └── fonts/
+
+## Estructura
+
+```text
+├── index.html           Entrada de la web pública
+├── gestion.html         Entrada del panel de gestión
 ├── src/
-│   ├── assets/         # Imágenes y recursos estáticos
-│   ├── components/
-│   │   ├── sections/   # Header, Footer y secciones de página
-│   │   └── ui/         # Componentes reutilizables (Card, Badge, etc.)
-│   ├── content/
-│   │   └── noticias/   # Artículos en Markdown
-│   ├── layouts/
-│   │   └── Layout.astro
-│   ├── pages/          # Una página = un archivo .astro
-│   └── styles/
-│       └── global.css
-├── astro.config.mjs
-└── tailwind.config.mjs
+│   ├── components/      Secciones de la web
+│   ├── pages/           Aviso legal, cookies, accesibilidad y ayudas
+│   └── gestion/         Panel de gestión
+├── server/
+│   ├── app.ts           API común
+│   ├── cloudflare.ts    Entrada para Cloudflare Workers
+│   └── node.ts          Entrada para Node y Docker
+├── wrangler.jsonc       Configuración de Cloudflare
+└── Dockerfile           Imagen con la web y la API
 ```
 
-### Añadir una noticia
+## Autoría y licencia
 
-Crear un archivo `.md` en `src/content/noticias/` con el siguiente frontmatter:
+Diseño y desarrollo de [Francisco Reyes](https://github.com/reyesfr24).
 
-```markdown
----
-titulo: "Título de la noticia"
-descripcion: "Breve descripción para el listado y el SEO."
-fecha: 2026-03-15
-categoria: actividades   # actividades | residente-del-mes | salud | cumpleanos | menu
-imagen: /images/noticias/nombre-imagen.webp   # opcional
-destacada: false
----
-
-Contenido de la noticia en Markdown...
-```
-
----
-
-## Criterios de calidad
-
-- Puntuación Lighthouse objetivo: **90+** en Performance, Accessibility, Best Practices y SEO
-- Accesibilidad: **WCAG 2.1 nivel AA**
-- Sin JavaScript en el cliente salvo donde sea imprescindible (menú móvil, acordeón FAQ)
-- Imágenes en formato **WebP** con lazy loading y dimensiones explícitas
-
----
-
-## Plan de trabajo
-
-El plan completo de fases y tareas está en [`PlanDeTrabajo.md`](./PlanDeTrabajo.md).
-
----
-
-*Proyecto privado — todos los derechos reservados.*
+El código se publica para consulta: todos los derechos reservados. El nombre, los logotipos y las fotografías pertenecen a sus titulares. El panel incluye componentes de [TailAdmin](https://tailadmin.com), con [licencia MIT](src/gestion/LICENSE-TailAdmin.md).
