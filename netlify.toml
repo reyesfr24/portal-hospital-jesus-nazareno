@@ -1,0 +1,10 @@
+# Netlify solo enseña el desarrollo: sirve la web, pero no la API.
+[[redirects]]
+  from = "/gestion/*"
+  to = "/gestion.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

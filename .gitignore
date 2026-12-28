@@ -24,3 +24,9 @@ dist-ssr
 *.sw?
 .playwright-mcp/
 analysis/
+
+# Backend: datos locales de wrangler y claves
+.wrangler/
+.dev.vars*
+.env*
+!.env.example

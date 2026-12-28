@@ -1,0 +1,10 @@
+*
+!server
+!src
+!public
+!index.html
+!gestion.html
+!package.json
+!pnpm-lock.yaml
+!tsconfig*.json
+!vite.config.ts
